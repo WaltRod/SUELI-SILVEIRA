@@ -1,0 +1,98 @@
+/**
+ * Transições e animações.
+ * Mantido separado do layout para facilitar manutenção e acessibilidade.
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  transition: transform var(--ease);
+}
+
+.hero-copy {
+  animation: rise .8s ease both;
+}
+
+.button {
+  transition: background var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.button-arrow {
+  transition: transform var(--ease);
+}
+
+.hero-visual {
+  animation: rise .9s .12s ease both;
+}
+
+.service-card {
+  transition: border-color var(--ease), background var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+.service-media img {
+  transition: transform 450ms ease;
+}
+
+.service-link {
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.service-link span:last-child {
+  transition: transform var(--ease);
+}
+
+.salon-experience-shot img {
+  transition: transform 600ms ease, filter 600ms ease;
+}
+
+.results-comparison-box--filled img {
+  transition: transform 500ms ease, filter 500ms ease;
+}
+
+.google-reviews-link {
+  transition: border-color var(--ease), background var(--ease), color var(--ease), transform var(--ease);
+}
+
+.faq-item {
+  transition: background var(--ease);
+}
+
+.faq-question {
+  transition: color var(--ease);
+}
+
+.faq-item summary::after {
+  transition: background var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+}
+
+.final-cta-media img {
+  transition: transform 700ms ease, filter 700ms ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
