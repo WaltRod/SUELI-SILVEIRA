@@ -1,0 +1,21 @@
+# Arquivos locais e materiais fora da versão de produção
+/out/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# Logs e configurações locais
+*.log
+.env
+.env.*
+!.env.example
+
+# Cloudflare local
+.wrangler/
+.dev.vars
