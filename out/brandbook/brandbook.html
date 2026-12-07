@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brandbook e sistema visual de Sueli Silveira Espaço Beleza.">
+  <title>Brandbook 2026 | Sueli Silveira Espaço Beleza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#F6F0E7; --gold:#EEC08A; --bronze:#C38642; --ink:#2B2119;
+      --muted:rgba(43,33,25,.68); --line:rgba(195,134,66,.28); --line-strong:rgba(195,134,66,.55);
+      --wash:rgba(238,192,138,.12); --wash-strong:rgba(238,192,138,.28);
+      --display:"Cinzel",Georgia,serif; --body:"Poppins",Arial,sans-serif;
+      --container:1180px; --r-sm:8px; --r-md:14px; --r-lg:22px; --ease:180ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:7rem}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(195,134,66,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(195,134,66,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 70%)}
+    ::selection{background:var(--gold);color:var(--ink)}
+    img{display:block;max-width:100%} button,input,select{font:inherit} a{color:inherit} button,a{-webkit-tap-highlight-color:transparent}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    .container{width:min(var(--container),calc(100% - 3rem));margin-inline:auto}
+
+    .site-header{position:sticky;top:0;z-index:100;background:rgba(246,240,231,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .topbar{min-width:0;min-height:76px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2rem}
+    .topbar>*{min-width:0}
+    .document-mark{display:inline-flex;align-items:baseline;gap:.75rem;text-decoration:none;white-space:nowrap}
+    .document-mark strong{font:600 .82rem var(--display);letter-spacing:.18em;text-transform:uppercase}
+    .document-mark span,.nav-links a{color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+    .nav-links{display:flex;justify-content:center;gap:clamp(.65rem,1.2vw,1.15rem);margin:0;padding:0;list-style:none}
+    .nav-links a{position:relative;font-weight:500;text-decoration:none;transition:color var(--ease)}
+    .nav-links a::after{content:"";position:absolute;right:0;bottom:-.5rem;left:0;height:1px;background:var(--bronze);transform:scaleX(0);transform-origin:right;transition:transform var(--ease)}
+    .nav-links a:hover{color:var(--ink)} .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+    .button{min-height:50px;padding:.85rem 1.4rem;border:1px solid transparent;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;gap:.65rem;color:var(--ink);font-size:.75rem;font-weight:600;letter-spacing:.09em;line-height:1;text-decoration:none;text-transform:uppercase;cursor:pointer;transition:background var(--ease),border-color var(--ease),transform var(--ease)}
+    .button:hover{transform:translateY(-2px)}
+    .button--primary{background:var(--bronze);border-color:var(--bronze)} .button--primary:hover{background:var(--gold);border-color:var(--gold)}
+    .button--secondary{background:transparent;border-color:var(--ink)} .button--secondary:hover{background:var(--wash-strong)}
+    .button--soft{background:var(--gold);border-color:var(--gold)} .button--soft:hover{background:var(--cream);border-color:var(--bronze)}
+    .button--text{min-height:auto;padding:.35rem 0;border:0;border-bottom:1px solid var(--bronze);border-radius:0;background:transparent}.button--text:hover{transform:none;border-color:var(--ink)}
+    .button--compact{min-height:40px;padding:.65rem 1rem;background:transparent;border-color:var(--ink);font-size:.67rem}
+
+    .hero{padding-block:clamp(5rem,10vw,9rem);border-bottom:1px solid var(--line)}
+    .hero-grid{min-width:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:center;gap:clamp(3rem,7vw,7rem)}
+    .hero-grid>*{min-width:0}
+    .eyebrow,.section-index{margin:0;color:var(--ink);font-size:.71rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+    .hero h1{max-width:760px;margin:1.25rem 0 1.5rem;font:400 clamp(3.2rem,7.7vw,6.8rem)/.98 var(--display);letter-spacing:-.045em}
+    .hero h1 span{display:block;margin-top:.34em;color:var(--bronze);font-size:.48em;letter-spacing:.03em;line-height:1.2;overflow-wrap:anywhere}
+    .hero-copy>p:not(.eyebrow){max-width:650px;margin:0;color:var(--muted);font-size:clamp(1rem,1.7vw,1.14rem);font-weight:300}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2.2rem}
+    .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:3.2rem 0 0;padding-top:1.4rem;border-top:1px solid var(--line)}
+    .hero-meta div{padding-right:1rem}.hero-meta div+div{padding-left:1.2rem;border-left:1px solid var(--line)}
+    .hero-meta dt{margin-bottom:.28rem;color:var(--muted);font-size:.61rem;letter-spacing:.12em;text-transform:uppercase}.hero-meta dd{margin:0;font:500 .86rem/1.35 var(--display)}
+    .hero-media{min-height:560px;padding:1rem;border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(246,240,231,.72);box-shadow:0 18px 45px rgba(195,134,66,.1)}
+    .hero-image-box{position:relative;min-height:526px;margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--gold)}
+    .hero-image-box::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(to bottom,transparent,rgba(43,33,25,.34));pointer-events:none}
+    .hero-image-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center;filter:sepia(.12) saturate(.86) contrast(.96)}
+    .hero-image-box figcaption{position:absolute;right:1rem;bottom:1rem;left:1rem;z-index:1;padding:1rem 1.1rem;border:1px solid rgba(195,134,66,.42);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(246,240,231,.9);backdrop-filter:blur(10px)}
+    .hero-image-copy{display:grid;gap:.18rem}.hero-image-copy small{color:var(--muted);font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.hero-image-copy strong{font:500 .96rem var(--display)}
+    .hero-image-swatches{display:flex;gap:.35rem}.hero-image-swatches i{width:15px;height:15px;border:1px solid rgba(43,33,25,.2);border-radius:50%}.hero-image-swatches i:nth-child(1){background:var(--cream)}.hero-image-swatches i:nth-child(2){background:var(--gold)}.hero-image-swatches i:nth-child(3){background:var(--bronze)}
+
+    .section{padding-block:clamp(5.5rem,9vw,9rem);border-bottom:1px solid var(--line)}
+    .section-intro{display:grid;grid-template-columns:minmax(150px,.32fr) minmax(0,.68fr);align-items:start;gap:2rem;margin-bottom:clamp(2.8rem,5vw,4.5rem)}
+    .section-copy{max-width:760px}.section-copy h2{margin:0 0 1rem;font:400 clamp(2.15rem,4.6vw,4rem)/1.1 var(--display);letter-spacing:-.035em}.section-copy p{margin:0;color:var(--muted);font-weight:300}
+    .grid{display:grid;gap:1.25rem}.grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .editorial-card{min-height:300px;padding:clamp(1.6rem,3vw,2.35rem);border:1px solid var(--line);border-radius:var(--r-md);display:grid;grid-template-rows:auto 1fr auto;background:rgba(246,240,231,.72);transition:background var(--ease),border-color var(--ease),transform var(--ease)}
+    .editorial-card:hover{background:var(--wash);border-color:var(--line-strong);transform:translateY(-3px)}
+    .card-number{width:2.4rem;height:2.4rem;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;color:var(--ink);font:500 .72rem var(--display)}
+    .editorial-card h3{align-self:end;margin:2.5rem 0 .9rem;font:500 clamp(1.35rem,2vw,1.75rem)/1.25 var(--display)}.editorial-card p{margin:0;color:var(--muted);font-size:.9rem}
+
+    .color-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}.color-card{min-width:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--cream)}
+    .color-swatch{min-height:245px;padding:1.5rem;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}.color-swatch--cream{background:var(--cream)}.color-swatch--gold{background:var(--gold)}.color-swatch--bronze{background:var(--bronze)}.color-swatch--ink{background:var(--ink);color:var(--cream)}
+    .color-swatch strong{font:500 1.15rem var(--display)}.copy-color{min-width:82px;padding:.6rem .8rem;border:1px solid rgba(43,33,25,.34);border-radius:var(--r-sm);background:rgba(246,240,231,.32);color:var(--ink);font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.copy-color:hover{background:var(--cream);border-color:var(--ink)}.color-swatch--ink .copy-color{border-color:rgba(246,240,231,.42);background:rgba(246,240,231,.12);color:var(--cream)}.color-swatch--ink .copy-color:hover{background:var(--cream);color:var(--ink)}
+    .color-info{padding:1.5rem}.color-code{margin:0 0 .7rem;font:400 .84rem ui-monospace,Consolas,monospace;letter-spacing:.04em}.color-info p:last-child{margin:0;color:var(--muted);font-size:.83rem}
+    .balance-panel{margin-top:1.25rem;padding:clamp(1.5rem,3vw,2.4rem);border:1px solid var(--line);border-radius:var(--r-md)}.balance-header{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.6rem}.balance-header h3{margin:0 0 .35rem;font:500 1.25rem var(--display)}.balance-header p,.balance-header span{margin:0;color:var(--muted);font-size:.77rem}.balance-header span{letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+    .balance-bar{height:72px;border:1px solid var(--line);border-radius:var(--r-sm);display:flex;overflow:hidden}.balance-bar span{display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:.67rem;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase}.balance-bar span:nth-child(1){flex:5;background:var(--cream)}.balance-bar span:nth-child(2){flex:2;background:var(--gold)}.balance-bar span:nth-child(3){flex:1;background:var(--bronze)}.balance-bar span:nth-child(4){flex:2;background:var(--ink);color:var(--cream)}
+
+    .type-card{min-width:0;padding:clamp(1.6rem,3vw,2.4rem);border:1px solid var(--line);border-radius:var(--r-md);display:grid;grid-template-rows:auto auto 1fr;background:rgba(246,240,231,.72)}
+    .type-card header{display:flex;align-items:start;justify-content:space-between;gap:1rem}.type-card h3{margin:0;font:500 1.35rem var(--display)}.type-card--body h3{font-family:var(--body)}
+    .type-role{padding:.4rem .65rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.61rem;letter-spacing:.08em;text-transform:uppercase}.type-sample{margin:2.4rem 0 1.5rem;font:400 clamp(3.6rem,7vw,6rem)/1 var(--display);letter-spacing:-.06em}.type-card--body .type-sample{font-family:var(--body);font-weight:300}.type-description{margin:0 0 1.5rem;color:var(--muted);font-size:.87rem}
+    .weight-list{align-self:end;margin:0;padding:0;border-top:1px solid var(--line);list-style:none}.weight-list li{padding:.8rem 0;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);font-size:.79rem}.weight-list small{color:var(--muted)}
+    .type-lab{margin-top:1.25rem;padding:clamp(1.5rem,3vw,2.4rem);border:1px solid var(--line);border-radius:var(--r-md);background:var(--wash)}.lab-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.7rem}.lab-heading h3{margin:0 0 .25rem;font:500 1.35rem var(--display)}.lab-heading p{margin:0;color:var(--muted);font-size:.79rem}
+    .lab-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem}.control-group{min-width:0}.control-group label{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.45rem;color:var(--muted);font-size:.63rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}.control-group select,.control-group input{width:100%}.control-group select{min-height:44px;padding:0 .75rem;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--cream);color:var(--ink);font-size:.75rem}.control-group input{accent-color:var(--bronze)}
+    .preset-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}.preset-chip{padding:.55rem .8rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.67rem;cursor:pointer}.preset-chip:hover{background:var(--cream);color:var(--ink)}
+    .tester-preview{min-height:250px;margin-top:1rem;padding:clamp(1.5rem,4vw,3.5rem);border:1px solid var(--line);border-radius:var(--r-md);display:grid;place-items:center;background:var(--cream);overflow:hidden}.tester-text{width:100%;max-width:900px;font:500 44px/1.2 var(--display);letter-spacing:1px;text-align:center;overflow-wrap:anywhere}
+
+    .component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.component-card{min-height:340px;padding:clamp(1.5rem,3vw,2.1rem);border:1px solid var(--line);border-radius:var(--r-md);display:grid;grid-template-rows:auto minmax(140px,1fr) auto;background:rgba(246,240,231,.72)}
+    .component-header{display:flex;align-items:start;justify-content:space-between;gap:1rem}.component-header h3{margin:0 0 .3rem;font:500 1.2rem var(--display)}.component-header p{margin:0;color:var(--muted);font-size:.74rem}.component-code{color:var(--ink);font:400 .66rem ui-monospace,Consolas,monospace;white-space:nowrap}
+    .component-stage{min-height:150px;margin-block:1.3rem;padding:1.2rem;border:1px solid var(--line);border-radius:var(--r-sm);display:grid;place-items:center;background:var(--wash)}.component-stage--gold{background:rgba(238,192,138,.36)}.component-stage--bronze{background:rgba(195,134,66,.24)}.component-stage .button{width:min(100%,245px)}.component-note{margin:0;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}
+
+    .surface-card{min-height:300px;border:1px solid var(--line);border-radius:var(--r-md);display:grid;grid-template-columns:minmax(150px,.45fr) minmax(0,.55fr);overflow:hidden;background:rgba(246,240,231,.72)}.surface-sample{min-height:300px;border-right:1px solid var(--line);display:grid;place-items:center}.surface-sample span{width:54%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.5}.surface-sample--cream{background:var(--cream);color:var(--bronze)}.surface-sample--gold{background:var(--gold)}.surface-sample--bronze{background:var(--bronze)}.surface-sample--line{position:relative;background:var(--cream);color:var(--bronze)}.surface-sample--line::before,.surface-sample--line::after{content:"";position:absolute;background:var(--bronze);opacity:.55}.surface-sample--line::before{width:1px;height:64%}.surface-sample--line::after{width:64%;height:1px}
+    .surface-content{align-self:center;padding:clamp(1.5rem,3vw,2.2rem)}.surface-content small{color:var(--ink);font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.surface-content h3{margin:.75rem 0;font:500 1.3rem var(--display)}.surface-content p{margin:0;color:var(--muted);font-size:.81rem}
+
+    .application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.application-frame{min-height:480px;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--line);border-radius:var(--r-md);display:grid;place-items:center;background:var(--wash)}
+    .appointment-card,.editorial-post{width:min(100%,430px);min-height:300px;padding:clamp(1.5rem,4vw,2.4rem);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--cream);box-shadow:0 18px 45px rgba(195,134,66,.1)}.appointment-top,.appointment-footer{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.61rem;letter-spacing:.11em;text-transform:uppercase}.appointment-card h3{margin:3.2rem 0 .55rem;font:400 clamp(1.7rem,4vw,2.35rem)/1.15 var(--display)}.appointment-card>p{margin:0;color:var(--muted);font-size:.83rem}.appointment-footer{margin-top:3.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+    .editorial-post{min-height:350px;display:grid;grid-template-rows:auto 1fr auto;background:var(--gold)}.editorial-post small{font-size:.61rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.editorial-post blockquote{align-self:center;margin:2rem 0;font:400 clamp(1.7rem,3.6vw,2.45rem)/1.25 var(--display);letter-spacing:-.025em}.editorial-post footer{padding-top:1rem;border-top:1px solid rgba(43,33,25,.28);font-size:.69rem;letter-spacing:.08em;text-transform:uppercase}
+
+    .rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}.rule-card{min-height:230px;padding:clamp(1.5rem,3vw,2.4rem);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:1.25rem}.rule-number{color:var(--ink);font:400 .84rem var(--display)}.rule-card h3{margin:0 0 .7rem;font:500 1.3rem var(--display)}.rule-card p{margin:0;color:var(--muted);font-size:.83rem}
+
+    .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.gallery-card{min-width:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--cream)}.gallery-card figure{height:100%;margin:0;display:grid;grid-template-rows:auto 1fr}.gallery-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:sepia(.22) saturate(.82) contrast(.96);transition:filter var(--ease),transform 450ms ease}.gallery-card:hover img{filter:sepia(.08) saturate(.94);transform:scale(1.012)}.gallery-card figcaption{position:relative;z-index:1;padding:1.25rem 1.4rem;border-top:1px solid var(--line);background:var(--cream)}.gallery-card h3{margin:0 0 .3rem;font:500 1.08rem var(--display)}.gallery-card p{margin:0;color:var(--muted);font-size:.75rem}
+    .site-footer{padding-block:3.2rem}.footer-inner{display:flex;align-items:end;justify-content:space-between;gap:2rem}.footer-inner p{margin:0}.footer-kicker{margin-bottom:.5rem!important;font:600 .82rem var(--display);letter-spacing:.16em;text-transform:uppercase}.footer-copy{max-width:590px;color:var(--muted);font-size:.77rem}.back-to-top{color:var(--ink);font-size:.67rem;font-weight:600;letter-spacing:.1em;text-decoration:none;text-transform:uppercase}
+    .toast{position:fixed;right:1.25rem;bottom:1.25rem;z-index:200;max-width:min(340px,calc(100vw - 2.5rem));padding:.85rem 1rem;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--ink);color:var(--cream);font-size:.75rem;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity var(--ease),transform var(--ease)}.toast.is-visible{opacity:1;transform:none}
+
+    @media(max-width:1020px){.color-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html{scroll-padding-top:10rem}.topbar{grid-template-columns:minmax(0,1fr) auto;gap:.8rem 1rem;padding-block:.8rem}.topbar>nav{grid-column:1/-1;grid-row:2;min-width:0}.topbar>.button{grid-column:2;grid-row:1}.nav-links{justify-content:flex-start;max-width:100%;overflow-x:auto;padding:.3rem 0 .4rem;white-space:nowrap;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:820px}.hero-media{min-height:520px}.hero-image-box{min-height:488px}.lab-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.surface-card{grid-template-columns:minmax(120px,.38fr) minmax(0,.62fr)}}
+    @media(max-width:760px){.container{width:min(100% - 2rem,var(--container))}.section-intro{grid-template-columns:1fr;gap:.8rem}.grid--three,.grid--two,.color-grid,.component-grid,.application-grid{grid-template-columns:1fr}.lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.rule-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.gallery-card img{min-height:0}}
+    @media(max-width:560px){html{scroll-padding-top:9rem}.document-mark span,.button--compact span:first-child{display:none}.topbar{min-height:64px}.hero{padding-top:4rem}.hero h1{font-size:clamp(2.75rem,14vw,4.2rem)}.hero-actions .button{width:100%}.hero-meta{grid-template-columns:1fr;gap:.9rem}.hero-meta div,.hero-meta div+div{padding:0 0 .9rem;border:0;border-bottom:1px solid var(--line)}.hero-media{min-height:420px;padding:.7rem}.hero-image-box{min-height:394px}.hero-image-box figcaption{right:.7rem;bottom:.7rem;left:.7rem;padding:.85rem}.color-swatch{min-height:210px}.balance-header,.lab-heading,.footer-inner{align-items:flex-start;flex-direction:column}.balance-bar{height:120px;flex-direction:column}.balance-bar span:nth-child(n){flex:1}.lab-controls{grid-template-columns:1fr}.component-header{flex-direction:column}.surface-card{grid-template-columns:1fr}.surface-sample{min-height:200px;border-right:0;border-bottom:1px solid var(--line)}.surface-sample span{width:28%}.application-frame{min-height:400px}.rule-card{min-height:auto}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+    @media print{.site-header,.hero-actions,.copy-color,.lab-controls,.preset-list,.back-to-top,.toast{display:none!important}body::before{display:none}.hero,.section{padding-block:3rem}.editorial-card,.color-card,.type-card,.component-card,.surface-card,.application-frame,.gallery-card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="document-mark" href="#inicio" aria-label="Voltar ao início"><strong>Brandbook</strong><span>Sistema visual · 2026</span></a>
+      <nav aria-label="Navegação do brandbook">
+        <ul class="nav-links">
+          <li><a href="#conceito">Essência</a></li><li><a href="#cores">Cores</a></li><li><a href="#tipografia">Tipografia</a></li>
+          <li><a href="#componentes">Componentes</a></li><li><a href="#superficies">Superfícies</a></li><li><a href="#aplicacoes">Aplicações</a></li><li><a href="#diretrizes">Diretrizes</a></li><li><a href="#atmosfera">Atmosfera</a></li>
+        </ul>
+      </nav>
+      <button class="button button--compact" type="button" onclick="window.print()" aria-label="Exportar em PDF"><span>Exportar PDF</span><span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Sueli Silveira · Espaço Beleza</p>
+          <h1>Precisão visual.<span>Acolhimento essencial.</span></h1>
+          <p>Um sistema de identidade sereno e sofisticado, construído com proporção, clareza e uma paleta quente que traduz cuidado em cada ponto de contato.</p>
+          <div class="hero-actions"><a class="button button--primary" href="#cores">Explorar o sistema <span aria-hidden="true">↓</span></a><a class="button button--secondary" href="#componentes">Ver componentes</a></div>
+          <dl class="hero-meta">
+            <div><dt>Versão</dt><dd>2026.01</dd></div><div><dt>Direção</dt><dd>Premium minimalista</dd></div><div><dt>Princípio</dt><dd>Calma, técnica e presença</dd></div>
+          </dl>
+        </div>
+        <div class="hero-media">
+          <figure class="hero-image-box">
+            <img src="unnamed (1).webp" alt="Interior do espaço de beleza com espelhos iluminados" fetchpriority="high">
+            <figcaption>
+              <span class="hero-image-copy"><small>Atmosfera 01</small><strong>Luz, cuidado e presença.</strong></span>
+              <span class="hero-image-swatches" aria-label="Paleta oficial"><i></i><i></i><i></i></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conceito"><div class="container">
+      <div class="section-intro"><p class="section-index">01 · Essência</p><div class="section-copy"><h2>Uma presença que não precisa excessos.</h2><p>O sistema combina rigor técnico com acolhimento. Cada elemento tem uma função clara e espaço suficiente para respirar.</p></div></div>
+      <div class="grid grid--three">
+        <article class="editorial-card"><span class="card-number">01</span><h3>Sofisticação serena</h3><p>Elegância traduzida por proporção, tipografia leve e acabamentos contidos — nunca por excesso decorativo.</p></article>
+        <article class="editorial-card"><span class="card-number">02</span><h3>Cuidado próximo</h3><p>Textos claros, tons quentes e composições acolhedoras refletem uma experiência atenta e personalizada.</p></article>
+        <article class="editorial-card"><span class="card-number">03</span><h3>Confiança técnica</h3><p>Hierarquia consistente e componentes precisos comunicam domínio, método e qualidade em todos os formatos.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="cores"><div class="container">
+      <div class="section-intro"><p class="section-index">02 · Cores</p><div class="section-copy"><h2>Quatro tons. Um sistema completo.</h2><p>O creme estrutura, o dourado suave acolhe, o bronze direciona e o marrom profundo acrescenta contraste à paleta.</p></div></div>
+      <div class="color-grid">
+        <article class="color-card"><div class="color-swatch color-swatch--cream"><strong>Creme</strong><button class="copy-color" type="button" data-color="#F6F0E7">Copiar</button></div><div class="color-info"><p class="color-code">#F6F0E7 · RGB 246, 240, 231</p><p>Fundo principal, áreas de respiro e superfícies editoriais.</p></div></article>
+        <article class="color-card"><div class="color-swatch color-swatch--gold"><strong>Dourado suave</strong><button class="copy-color" type="button" data-color="#EEC08A">Copiar</button></div><div class="color-info"><p class="color-code">#EEC08A · RGB 238, 192, 138</p><p>Blocos de destaque, acolhimento e pontos de luz.</p></div></article>
+        <article class="color-card"><div class="color-swatch color-swatch--bronze"><strong>Bronze</strong><button class="copy-color" type="button" data-color="#C38642">Copiar</button></div><div class="color-info"><p class="color-code">#C38642 · RGB 195, 134, 66</p><p>Ações, linhas de precisão e acentos de maior presença.</p></div></article>
+        <article class="color-card"><div class="color-swatch color-swatch--ink"><strong>Marrom profundo</strong><button class="copy-color" type="button" data-color="#2B2119">Copiar</button></div><div class="color-info"><p class="color-code">#2B2119 · RGB 43, 33, 25</p><p>Uma opção de contraste profundo para composições da identidade.</p></div></article>
+      </div>
+      <div class="balance-panel"><div class="balance-header"><div><h3>Proporção recomendada</h3><p>Uma base ampla e calma, com destaque aplicado de forma intencional.</p></div><span>50 · 20 · 10 · 20</span></div><div class="balance-bar" aria-label="Cinquenta por cento creme, vinte por cento dourado suave, dez por cento bronze e vinte por cento marrom profundo"><span>50% creme</span><span>20% suave</span><span>10% bronze</span><span>20% marrom</span></div></div>
+    </div></section>
+
+    <section class="section" id="tipografia"><div class="container">
+      <div class="section-intro"><p class="section-index">03 · Tipografia</p><div class="section-copy"><h2>Contraste entre tradição e clareza.</h2><p>Cinzel conduz títulos com elegância. Poppins organiza informações, orienta ações e mantém a leitura leve em qualquer escala.</p></div></div>
+      <div class="grid grid--two">
+        <article class="type-card"><header><h3>Cinzel</h3><span class="type-role">Títulos</span></header><div class="type-sample">Aa</div><div><p class="type-description">Usada em pesos 400 a 600, com entrelinha compacta e poucas palavras por bloco.</p><ul class="weight-list"><li><span style="font-family:var(--display);font-weight:400">Regular</span><small>400</small></li><li><span style="font-family:var(--display);font-weight:500">Medium</span><small>500</small></li><li><span style="font-family:var(--display);font-weight:600">Semibold</span><small>600</small></li></ul></div></article>
+        <article class="type-card type-card--body"><header><h3>Poppins</h3><span class="type-role">Textos & interface</span></header><div class="type-sample">Aa</div><div><p class="type-description">Indicada para textos, legendas, controles e chamadas de ação em pesos 300 a 600.</p><ul class="weight-list"><li><span style="font-weight:300">Light</span><small>300</small></li><li><span style="font-weight:400">Regular</span><small>400</small></li><li><span style="font-weight:500">Medium</span><small>500</small></li></ul></div></article>
+      </div>
+      <div class="type-lab" id="testador">
+        <div class="lab-heading"><div><h3>Laboratório tipográfico</h3><p>Edite o texto e teste a hierarquia em tempo real.</p></div><p>O contraste permanece funcional nas três superfícies.</p></div>
+        <div class="lab-controls">
+          <div class="control-group"><label for="testerFontFamily">Família</label><select id="testerFontFamily"><option value="'Cinzel',Georgia,serif">Cinzel</option><option value="'Poppins',Arial,sans-serif">Poppins</option></select></div>
+          <div class="control-group"><label for="testerFontWeight">Peso <span id="weightValue">500</span></label><select id="testerFontWeight"><option value="300">300</option><option value="400">400</option><option value="500" selected>500</option><option value="600">600</option></select></div>
+          <div class="control-group"><label for="testerFontSize">Tamanho <span id="sizeValue">44px</span></label><input id="testerFontSize" type="range" min="18" max="78" value="44"></div>
+          <div class="control-group"><label for="testerTracking">Tracking <span id="trackingValue">1px</span></label><input id="testerTracking" type="range" min="-2" max="10" value="1"></div>
+          <div class="control-group"><label for="testerSurface">Superfície</label><select id="testerSurface"><option value="#F6F0E7">Creme</option><option value="#EEC08A">Dourado suave</option><option value="#C38642">Bronze</option></select></div>
+        </div>
+        <div class="preset-list"><button class="preset-chip" type="button" data-preset="Beleza com intenção.">Título curto</button><button class="preset-chip" type="button" data-preset="A arte de revelar a sua essência.">Mensagem institucional</button><button class="preset-chip" type="button" data-preset="Cuidado preciso, resultado singular.">Chamada de campanha</button></div>
+        <div class="tester-preview" id="testerPreview"><div class="tester-text" id="testerText" contenteditable="true" role="textbox" aria-label="Texto editável para teste tipográfico" spellcheck="false">Beleza com intenção.</div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="componentes"><div class="container">
+      <div class="section-intro"><p class="section-index">04 · Componentes</p><div class="section-copy"><h2>Botões com hierarquia, não com ruído.</h2><p>Quatro níveis de ação em uma grade equilibrada. Altura, alinhamento e área de demonstração permanecem consistentes em todos os cards.</p></div></div>
+      <div class="component-grid">
+        <article class="component-card"><header class="component-header"><div><h3>Ação primária</h3><p>Conversão principal</p></div><span class="component-code">01 / filled</span></header><div class="component-stage"><button class="button button--primary" type="button">Agendar horário <span aria-hidden="true">↗</span></button></div><p class="component-note">Fundo bronze, texto escuro e movimento discreto de 2 px no hover.</p></article>
+        <article class="component-card"><header class="component-header"><div><h3>Ação secundária</h3><p>Exploração e apoio</p></div><span class="component-code">02 / outline</span></header><div class="component-stage component-stage--gold"><button class="button button--secondary" type="button">Conhecer serviços</button></div><p class="component-note">Borda bronze e fundo transparente para manter a leitura da composição.</p></article>
+        <article class="component-card"><header class="component-header"><div><h3>Ação acolhedora</h3><p>Contato e proximidade</p></div><span class="component-code">03 / soft</span></header><div class="component-stage component-stage--bronze"><button class="button button--soft" type="button">Falar com a equipe</button></div><p class="component-note">Dourado suave para ações importantes sem competir com o CTA principal.</p></article>
+        <article class="component-card"><header class="component-header"><div><h3>Ação editorial</h3><p>Navegação contextual</p></div><span class="component-code">04 / text</span></header><div class="component-stage"><button class="button button--text" type="button">Ver portfólio <span aria-hidden="true">↗</span></button></div><p class="component-note">Sem caixa ou volume; apenas uma linha de apoio e texto objetivo.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="superficies"><div class="container">
+      <div class="section-intro"><p class="section-index">05 · Superfícies</p><div class="section-copy"><h2>Profundidade construída por proporção.</h2><p>Em vez de brilhos e efeitos metálicos, o sistema usa áreas de cor, linhas finas e contraste controlado.</p></div></div>
+      <div class="grid grid--two">
+        <article class="surface-card"><div class="surface-sample surface-sample--cream"><span></span></div><div class="surface-content"><small>Base 01</small><h3>Creme contínuo</h3><p>Superfície dominante para páginas, materiais longos e ambientes de leitura.</p></div></article>
+        <article class="surface-card"><div class="surface-sample surface-sample--gold"><span></span></div><div class="surface-content"><small>Destaque 02</small><h3>Champanhe sólido</h3><p>Bloco suave para informações-chave, convites e conteúdos de acolhimento.</p></div></article>
+        <article class="surface-card"><div class="surface-sample surface-sample--bronze"><span></span></div><div class="surface-content"><small>Acento 03</small><h3>Bronze pontual</h3><p>Aplicação concentrada em chamadas, marcações e pequenas áreas de decisão.</p></div></article>
+        <article class="surface-card"><div class="surface-sample surface-sample--line"><span></span></div><div class="surface-content"><small>Estrutura 04</small><h3>Linha editorial</h3><p>Fios de 1 px organizam a informação sem criar peso visual desnecessário.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="aplicacoes"><div class="container">
+      <div class="section-intro"><p class="section-index">06 · Aplicações</p><div class="section-copy"><h2>A identidade em situações reais.</h2><p>Exemplos sem elementos gráficos de assinatura: apenas tipografia, informação e cor trabalhando em conjunto.</p></div></div>
+      <div class="application-grid">
+        <article class="application-frame"><div class="appointment-card"><div class="appointment-top"><span>Atendimento 01</span><span>14 · 10 · 2026</span></div><h3>Consulta de imagem</h3><p>Um encontro dedicado à leitura de estilo, rotina e intenção.</p><div class="appointment-footer"><span>60 minutos</span><span>Experiência individual</span></div></div></article>
+        <article class="application-frame"><div class="editorial-post"><small>Manifesto · cuidado</small><blockquote>“A beleza mais sofisticada começa quando técnica e escuta ocupam o mesmo espaço.”</blockquote><footer>Direção de linguagem · Tom institucional</footer></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="diretrizes"><div class="container">
+      <div class="section-intro"><p class="section-index">07 · Diretrizes</p><div class="section-copy"><h2>Consistência antes de decoração.</h2><p>Quatro regras mantêm a linguagem reconhecível em peças digitais, impressas e ambientais.</p></div></div>
+      <div class="rule-grid">
+        <article class="rule-card"><span class="rule-number">01</span><div><h3>Preserve o respiro</h3><p>Use margens amplas e evite ocupar todos os espaços disponíveis. O vazio faz parte da composição.</p></div></article>
+        <article class="rule-card"><span class="rule-number">02</span><div><h3>Priorize contraste</h3><p>Textos longos devem usar a tinta quente funcional. Os três tons principais ficam reservados às superfícies e acentos.</p></div></article>
+        <article class="rule-card"><span class="rule-number">03</span><div><h3>Limite a hierarquia</h3><p>Trabalhe com um título, um nível de apoio e o corpo de texto. Evite muitas escalas no mesmo bloco.</p></div></article>
+        <article class="rule-card"><span class="rule-number">04</span><div><h3>Movimente com sutileza</h3><p>Interações devem orientar: transições curtas, deslocamento mínimo e nenhuma animação puramente ornamental.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="atmosfera"><div class="container">
+      <div class="section-intro"><p class="section-index">08 · Atmosfera</p><div class="section-copy"><h2>O espaço como extensão da experiência.</h2><p>Luz quente, materiais táteis e atendimento atento conectam o sistema visual ao ambiente físico.</p></div></div>
+      <div class="gallery-grid">
+        <article class="gallery-card"><figure><img src="unnamed (2).webp" alt="Retrato profissional de Sueli Silveira" loading="lazy"><figcaption><h3>Presença profissional</h3><p>Postura, escuta e técnica formam a expressão humana da marca.</p></figcaption></figure></article>
+        <article class="gallery-card"><figure><img src="unnamed (3).webp" alt="Resultado de tratamento capilar" loading="lazy"><figcaption><h3>Resultado singular</h3><p>Beleza luminosa apresentada com naturalidade e atenção aos detalhes.</p></figcaption></figure></article>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-kicker">Brandbook · 2026</p><p class="footer-copy">Sueli Silveira Espaço Beleza · Sistema visual, componentes e diretrizes de aplicação.</p></div><a class="back-to-top" href="#inicio">Voltar ao topo ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const toast=document.getElementById("toast");let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("is-visible"),2200)}
+    async function copyText(value){try{await navigator.clipboard.writeText(value)}catch(error){const field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.cssText="position:fixed;opacity:0";document.body.appendChild(field);field.select();document.execCommand("copy");field.remove()}showToast(`${value} copiado para a área de transferência.`)}
+    document.querySelectorAll(".copy-color").forEach(button=>button.addEventListener("click",()=>copyText(button.dataset.color)));
+    const testerText=document.getElementById("testerText"),testerPreview=document.getElementById("testerPreview"),testerFontFamily=document.getElementById("testerFontFamily"),testerFontWeight=document.getElementById("testerFontWeight"),testerFontSize=document.getElementById("testerFontSize"),testerTracking=document.getElementById("testerTracking"),testerSurface=document.getElementById("testerSurface"),weightValue=document.getElementById("weightValue"),sizeValue=document.getElementById("sizeValue"),trackingValue=document.getElementById("trackingValue");
+    function updateTester(){testerText.style.fontFamily=testerFontFamily.value;testerText.style.fontWeight=testerFontWeight.value;testerText.style.fontSize=`${testerFontSize.value}px`;testerText.style.letterSpacing=`${testerTracking.value}px`;testerPreview.style.backgroundColor=testerSurface.value;weightValue.textContent=testerFontWeight.value;sizeValue.textContent=`${testerFontSize.value}px`;trackingValue.textContent=`${testerTracking.value}px`}
+    [testerFontFamily,testerFontWeight,testerFontSize,testerTracking,testerSurface].forEach(control=>{control.addEventListener("input",updateTester);control.addEventListener("change",updateTester)});
+    document.querySelectorAll(".preset-chip").forEach(button=>button.addEventListener("click",()=>{testerText.textContent=button.dataset.preset;testerText.focus()}));updateTester();
+  </script>
+</body>
+</html>
